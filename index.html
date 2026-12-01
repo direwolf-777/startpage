@@ -6,10 +6,10 @@
   <title>Startpage Dashboard</title>
   <!-- Load Tailwind CSS for responsive layout and utility classes -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter font family for clean legibility -->
+  <!-- Load Inter font family for crisp UI legibility -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Theme tokens using RGB channels for smooth card translucency adjustments */
+    /* Theme color tokens with RGB channels so card translucency updates smoothly */
     :root[data-theme="indigo"] {
       --bg-color: #0f172a;
       --card-rgb: 30, 41, 59;
@@ -73,7 +73,7 @@
       min-height: 100vh;
     }
 
-    /* Glassmorphic surface with backdrop blur and dynamic RGB opacity */
+    /* Frosted glass surface shared across header bar and bookmark cards */
     .glass-card {
       background-color: rgba(var(--card-rgb), var(--card-opacity));
       border: 1px solid var(--card-border);
@@ -100,13 +100,13 @@
   </style>
 </head>
 <body id="app-body" class="px-4 pb-3 pt-3 md:px-6 md:pb-4 md:pt-3">
-  <!-- Subtle dark vignette overlay when a custom wallpaper is active -->
+  <!-- Subtle dark vignette overlay when a custom wallpaper image is active -->
   <div id="wallpaper-vignette" class="fixed inset-0 bg-black/25 pointer-events-none hidden z-0"></div>
 
   <div class="max-w-6xl mx-auto w-full space-y-3 relative z-10">
-    <!-- Top Header Bar: Clock/Calendar Link, Bookmark Filter/Search, Weather Link, Settings Button -->
+    <!-- Top Header Bar: Google Calendar Clock/Date, Gemini AI Mode Search Input, Weather Link, Settings -->
     <header class="glass-card rounded-2xl px-4 py-2 flex flex-col sm:flex-row justify-between items-center gap-3 relative z-50">
-      <!-- Live Clock & Date linked to Google Calendar -->
+      <!-- Native anchor link to Google Calendar without duplicate JS window.open listener -->
       <a
         id="calendar-link"
         href="https://calendar.google.com/"
@@ -117,22 +117,23 @@
         aria-label="Open Google Calendar in a new tab"
       >
         <div class="flex flex-col text-left">
-          <div id="clock" class="text-base md:text-lg font-bold leading-tight tracking-tight">3:06 PM</div>
+          <div id="clock" class="text-base md:text-lg font-bold leading-tight tracking-tight">4:11 PM</div>
           <div id="date" class="text-[11px] text-[var(--text-muted)] font-medium leading-tight mt-0.5">Tuesday, Dec 1, 2026</div>
         </div>
       </a>
 
-      <!-- Bookmark Filter & Google Search Bar -->
+      <!-- Center Input: Launches Google AI Mode search (udm=50) on Enter without filtering bookmarks -->
       <div class="w-full sm:flex-1 mx-0 sm:mx-2">
         <input
           type="text"
           id="search-input"
-          placeholder="Filter bookmarks or press Enter to search Google..."
+          placeholder="Ask Gemini"
+          aria-label="Ask Gemini in Google AI Mode"
           class="w-full bg-black/20 border border-white/10 text-xs md:text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--accent)] placeholder-[var(--text-muted)] transition shadow-inner"
         />
       </div>
 
-      <!-- Weather Widget & Settings Button -->
+      <!-- Right Cluster: Native Google Weather Anchor Link & Settings Modal Trigger -->
       <div class="flex items-center gap-2.5 flex-shrink-0">
         <a
           id="weather"
@@ -168,7 +169,7 @@
       </div>
     </header>
 
-    <!-- Bookmark Categories Bento Grid -->
+    <!-- Bookmark Categories Grid -->
     <main id="bookmarks-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-stretch">
       <div id="empty-state" class="col-span-full text-center py-12 text-[var(--text-muted)] text-sm glass-card rounded-2xl">
         No bookmarks loaded yet. Click <strong>⚙️</strong> above to load your Netscape bookmarks file or customize your wallpaper.
@@ -176,7 +177,7 @@
     </main>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings Modal for Wallpaper, Card Translucency, Theme & Bookmarks -->
   <div id="settings-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-[9999] p-3 sm:p-4">
     <div id="settings-panel" class="bg-[#131826]/95 border border-white/15 rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-3.5 text-slate-100 backdrop-blur-xl">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
@@ -194,7 +195,7 @@
         </button>
       </div>
 
-      <!-- Wallpaper & Card Translucency Section -->
+      <!-- Custom Wallpaper URL, File Upload & Card Translucency -->
       <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 space-y-3">
         <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
           <span>🖼️</span>
@@ -245,7 +246,7 @@
         </div>
       </div>
 
-      <!-- Theme & Bookmarks Section -->
+      <!-- Accent Theme & Netscape Bookmark HTML Import / Clear -->
       <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 space-y-2.5">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Appearance &amp; Data</div>
 
@@ -277,17 +278,17 @@
         </div>
       </div>
 
-      <!-- Inline Feedback Toast -->
+      <!-- Inline Settings Toast Notification -->
       <div id="modal-toast" class="hidden text-center text-xs py-1.5 px-3 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300"></div>
     </div>
   </div>
 
   <script>
-    // Cache domain reachability by origin to prevent repeated network checks on re-render
+    // Cache domain reachability checks by origin so re-renders stay fast
     const statusCache = {};
 
     /**
-     * Checks reachability for a URL's origin and colors its status dot indicator.
+     * Probes a bookmark URL's origin and updates its status indicator dot.
      */
     function pingDomain(url, dotElement) {
       try {
@@ -342,7 +343,7 @@
     }
 
     /**
-     * Updates the status dot element styling and tooltip for online/offline states.
+     * Styles a status dot for online or offline/unreachable origins.
      */
     function applyDotColor(dotElement, isOnline) {
       if (!dotElement) return;
@@ -356,7 +357,7 @@
     }
 
     /**
-     * Updates the live 12-hour clock and formatted date display.
+     * Updates the header clock and date display every second.
      */
     function updateClock() {
       try {
@@ -383,7 +384,7 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Weather WMO code lookup table
+    // WMO weather condition mappings
     const weatherCodes = {
       0: { icon: '☀️', desc: 'Clear' },
       1: { icon: '🌤️', desc: 'Mostly Clear' },
@@ -408,15 +409,15 @@
     let currentWeatherLocation = 'Rogers, AR';
 
     /**
-     * Builds the Google Weather search URL for the resolved or fallback location.
+     * Constructs the Google Weather search URL using the resolved or fallback location.
      */
-    function getGoogleWeatherUrl(locationName) {
-      const query = `weather ${locationName || currentWeatherLocation}`.trim();
-      return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    function buildGoogleWeatherUrl(locationLabel) {
+      const targetLocation = (locationLabel && locationLabel.trim()) || currentWeatherLocation || 'Rogers, AR';
+      return `https://www.google.com/search?q=${encodeURIComponent(`weather ${targetLocation}`)}`;
     }
 
     /**
-     * Updates the weather link's href and accessibility attributes for the active location.
+     * Updates the #weather anchor's href and labels without attaching a duplicate window.open handler.
      */
     function setWeatherSearchUrl(locationText) {
       const cleanLoc = (locationText && locationText !== 'Local Weather')
@@ -424,14 +425,14 @@
         : 'Rogers, AR';
       currentWeatherLocation = cleanLoc;
       if (weatherLink) {
-        weatherLink.href = getGoogleWeatherUrl(cleanLoc);
-        weatherLink.setAttribute('aria-label', `Open Google Weather for ${cleanLoc} in a new tab`);
+        weatherLink.href = buildGoogleWeatherUrl(cleanLoc);
         weatherLink.title = `Open Google Weather for ${cleanLoc} in a new tab`;
+        weatherLink.setAttribute('aria-label', `Open Google Weather for ${cleanLoc} in a new tab`);
       }
     }
 
     /**
-     * Reverse geocodes coordinates into a city/state label via Nominatim.
+     * Reverse geocodes latitude and longitude into a city/state label via Nominatim.
      */
     function fetchLocationName(lat, lon) {
       fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`)
@@ -457,7 +458,7 @@
     }
 
     /**
-     * Fetches current temperature and weather description from Open-Meteo.
+     * Fetches current weather conditions from Open-Meteo and updates location metadata.
      */
     function fetchWeather(lat, lon, fallbackCity = null) {
       fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=fahrenheit`)
@@ -482,6 +483,7 @@
       }
     }
 
+    // Default link target before geolocation resolves
     setWeatherSearchUrl('Rogers, AR');
 
     if (navigator.geolocation) {
@@ -493,7 +495,7 @@
       fetchWeather(36.3320, -94.1185, 'Rogers, AR');
     }
 
-    // Settings modal controls
+    // Settings modal state and controls
     const gearBtn = document.getElementById('gear-btn');
     const settingsModal = document.getElementById('settings-modal');
     const closeSettingsBtn = document.getElementById('close-settings-btn');
@@ -530,7 +532,7 @@
     });
 
     /**
-     * Applies a wallpaper URL or data URL, normalizes Unsplash page links, and persists to localStorage.
+     * Validates and applies a custom wallpaper URL or data URI and saves it in localStorage.
      */
     function applyWallpaper(source) {
       if (source) {
@@ -561,7 +563,7 @@
         try {
           localStorage.removeItem('startpage_wallpaper');
         } catch (err) {
-          console.error('Failed to clear stored wallpaper:', err);
+          console.error('Failed to clear wallpaper from storage:', err);
         }
       }
     }
@@ -621,7 +623,7 @@
             applyWallpaper(compressedDataUrl);
             showModalToast('Local photo set as wallpaper!');
           } catch (err) {
-            console.error('Wallpaper processing error:', err);
+            console.error('Wallpaper canvas compression failed:', err);
             showModalToast('⚠️ Unable to process image.');
           }
         };
@@ -638,7 +640,7 @@
     });
 
     /**
-     * Updates the card translucency CSS variable and saves it to localStorage.
+     * Adjusts glass card opacity and persists the percentage setting.
      */
     function applyOpacity(val) {
       const decimal = (val / 100).toFixed(2);
@@ -647,7 +649,7 @@
       try {
         localStorage.setItem('startpage_opacity', val);
       } catch (err) {
-        console.error('Failed to save opacity:', err);
+        console.error('Failed to save card opacity:', err);
       }
     }
 
@@ -664,7 +666,7 @@
       applyOpacity(e.target.value);
     });
 
-    // Theme selection and persistence
+    // Theme palette selection and persistence
     const themeSelect = document.getElementById('theme-select');
     let savedTheme = 'indigo';
     try {
@@ -686,7 +688,7 @@
       applyOpacity(opacitySlider.value);
     });
 
-    // Bookmarks data & rendering
+    // Stored bookmark categories
     let categoriesData = [];
     try {
       const parsed = JSON.parse(localStorage.getItem('startpage_bookmarks') || '[]');
@@ -694,14 +696,14 @@
         categoriesData = parsed;
       }
     } catch (err) {
-      console.error('Failed to parse saved bookmarks:', err);
+      console.error('Failed to load saved bookmarks:', err);
       categoriesData = [];
     }
 
     /**
-     * Renders bookmark category cards matching the search filter string.
+     * Renders bookmark categories into the main responsive grid.
      */
-    function renderBookmarks(data, filter = '') {
+    function renderBookmarks(data) {
       const grid = document.getElementById('bookmarks-grid');
       grid.innerHTML = '';
 
@@ -714,17 +716,9 @@
         return;
       }
 
-      const query = filter.toLowerCase().trim();
-      let hasMatches = false;
-
       data.forEach(cat => {
-        const filteredLinks = (cat.links || []).filter(link =>
-          (link.title && link.title.toLowerCase().includes(query)) ||
-          (link.url && link.url.toLowerCase().includes(query))
-        );
-
-        if (filteredLinks.length > 0) {
-          hasMatches = true;
+        const links = cat.links || [];
+        if (links.length > 0) {
           const card = document.createElement('div');
           card.className = 'glass-card rounded-2xl px-3.5 pb-3 pt-3.5 shadow-sm flex flex-col space-y-2 h-full';
 
@@ -732,14 +726,14 @@
           header.className = 'flex items-center justify-between border-b border-[var(--card-border)] pb-1.5 px-1';
           header.innerHTML = `
             <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">${cat.name}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[var(--text-muted)] font-mono">${filteredLinks.length}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[var(--text-muted)] font-mono">${links.length}</span>
           `;
           card.appendChild(header);
 
           const list = document.createElement('ul');
           list.className = 'space-y-1 text-xs md:text-sm pt-0';
 
-          filteredLinks.forEach(link => {
+          links.forEach(link => {
             const li = document.createElement('li');
             const anchor = document.createElement('a');
             anchor.href = link.url;
@@ -767,18 +761,10 @@
           grid.appendChild(card);
         }
       });
-
-      if (!hasMatches && data.length > 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-8 text-[var(--text-muted)] text-sm glass-card rounded-2xl">
-            No matching bookmarks found. Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">Enter</kbd> to search Google.
-          </div>
-        `;
-      }
     }
 
     /**
-     * Parses Netscape-formatted bookmark HTML files into category/link objects.
+     * Parses a Netscape-exported bookmarks HTML file into category objects.
      */
     function parseBookmarksHTML(htmlText) {
       const parser = new DOMParser();
@@ -826,29 +812,29 @@
             showModalToast('Could not parse bookmarks. Check file format.');
           }
         } catch (err) {
-          console.error('Bookmark import error:', err);
+          console.error('Bookmark file import error:', err);
           showModalToast('Error importing bookmarks file.');
         }
       };
       reader.readAsText(file);
     });
 
-    // Live bookmark filtering and Enter-to-search Google
+    // Pressing Enter opens Google AI Mode (udm=50) in a new tab without filtering bookmark cards
     const searchInput = document.getElementById('search-input');
-    searchInput.addEventListener('input', (e) => {
-      renderBookmarks(categoriesData, e.target.value);
-    });
-
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         const q = searchInput.value.trim();
         if (q) {
-          window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+          window.open(
+            `https://www.google.com/search?udm=50&q=${encodeURIComponent(q)}`,
+            '_blank',
+            'noopener,noreferrer'
+          );
         }
       }
     });
 
-    // Two-step bookmark clear confirmation
+    // Two-step confirmation guard for clearing saved bookmarks
     let confirmClearPending = false;
     const clearBtn = document.getElementById('clear-btn');
     clearBtn.addEventListener('click', () => {
@@ -863,7 +849,7 @@
         try {
           localStorage.removeItem('startpage_bookmarks');
         } catch (err) {
-          console.error('Failed to clear bookmarks storage:', err);
+          console.error('Failed to clear saved bookmarks:', err);
         }
         categoriesData = [];
         renderBookmarks(categoriesData);
@@ -873,7 +859,7 @@
       }
     });
 
-    // Render initial state
+    // Initial render of stored bookmarks
     renderBookmarks(categoriesData);
   </script>
 </body>
