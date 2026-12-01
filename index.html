@@ -383,21 +383,6 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Open Google Calendar in a new tab when clicking or tapping the clock/date link
-    const calendarLink = document.getElementById('calendar-link');
-    if (calendarLink) {
-      calendarLink.addEventListener('click', (e) => {
-        try {
-          const opened = window.open('https://calendar.google.com/', '_blank', 'noopener,noreferrer');
-          if (opened && !opened.closed) {
-            e.preventDefault();
-          }
-        } catch (err) {
-          // Fall back to default anchor navigation if window.open is restricted
-        }
-      });
-    }
-
     // Weather WMO code lookup table
     const weatherCodes = {
       0: { icon: '☀️', desc: 'Clear' },
@@ -498,21 +483,6 @@
     }
 
     setWeatherSearchUrl('Rogers, AR');
-
-    if (weatherLink) {
-      weatherLink.addEventListener('click', (e) => {
-        const targetUrl = getGoogleWeatherUrl(currentWeatherLocation);
-        weatherLink.href = targetUrl;
-        try {
-          const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-          if (opened && !opened.closed) {
-            e.preventDefault();
-          }
-        } catch (err) {
-          // Fall back to default anchor navigation if window.open is restricted
-        }
-      });
-    }
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
